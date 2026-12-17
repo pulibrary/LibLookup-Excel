@@ -113,7 +113,7 @@ function runLibLookup(info: {host: Office.HostType, platform: Office.PlatformTyp
               resultCount && (resultCount.innerHTML = 'Found ' + totalResults + ' results')
               var queryMax = Math.min(maxRecs,totalResults)
               for(var i = 1; i < queryMax; i += increment) {
-                const queryURL = libLookupDomain + '?format=json&catalog=' + catalog + '&q=' + encodeURIComponent(queryDecoded) + '&displayFields=' + fields + '&start=' + i + '&maxRecs=' + increment
+                const queryURL = libLookupDomain + '?format=json&catalog=' + catalog + '&q=' + encodeURIComponent(queryDecoded) + '&displayFields=' + fields + '&start=' + i + '&maxRecs=' + Math.min(increment, queryMax-i+1)
                 queryBatch.push(queryURL)                     
               }
               readyForNext = true  
